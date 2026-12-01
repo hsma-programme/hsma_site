@@ -453,6 +453,13 @@ background-size: cover;
     }
 }
 
+/* Shown below the app once it has been loaded on the page */
+.playground-card .playground-fallback {
+    display: flex;
+    width: fit-content;
+    margin: 0.9rem auto 0 auto;
+}
+
 .playground-learn {
     display: block;
     margin-top: 1.25rem;
@@ -473,8 +480,8 @@ background-size: cover;
 <p>In this playground, you can change how a department is resourced, run the simulation, and watch the queues build up (or disappear!) in an animated view of the pathway.</p>
 <div class="playground-frame" id="des-frame">
   <p class="playground-frame-text">Run the playground right here on this page</p>
-  <button type="button" class="neon-button playground-load" data-src="https://hsma-programme.github.io/des_playground_mini/" data-title="HSMA Discrete Event Simulation Playground"><i class="bi bi-play-circle"></i>Load it here</button>
-  <a class="playground-newtab" href="https://hsma-programme.github.io/des_playground_mini/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
+  <button type="button" class="neon-button playground-load" data-src="https://des-playground.hsma.co.uk/" data-title="HSMA Discrete Event Simulation Playground"><i class="bi bi-play-circle"></i>Load it here</button>
+  <a class="playground-newtab" href="https://des-playground.hsma.co.uk/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
 </div>
 <p><span class="playground-learn">Want to learn how to build models like this? Explore our <a href="./hsma_content/modules/current_module_details/2_des.html">DES module</a>, read the free <a href="https://des.hsma.co.uk">DES eBook</a>, or try the <a href="./hsma_content/des_playground.html">full DES playground</a>.</span></p>
 </div>
@@ -485,8 +492,8 @@ background-size: cover;
 <p>In this playground, you get to decide where a new diagnostic centre should go, see how your choice affects travel times across the area, and compare your picks with those found by an optimisation algorithm.</p>
 <div class="playground-frame" id="geo-frame">
   <p class="playground-frame-text">Run the playground right here on this page</p>
-  <button type="button" class="neon-button playground-load" data-src="https://hsma-programme.github.io/geographic_playground_mini/" data-title="HSMA Geographic Modelling Playground"><i class="bi bi-play-circle"></i>Load it here</button>
-  <a class="playground-newtab" href="https://hsma-programme.github.io/geographic_playground_mini/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
+  <button type="button" class="neon-button playground-load" data-src="https://geo-playground.hsma.co.uk/" data-title="HSMA Geographic Modelling Playground"><i class="bi bi-play-circle"></i>Load it here</button>
+  <a class="playground-newtab" href="https://geo-playground.hsma.co.uk/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
 </div>
 <p><span class="playground-learn">Want to learn how to tackle problems like this? Explore our <a href="./hsma_content/modules/current_module_details/3_geographic_modelling_visualisation.html">geographic modelling module</a> or read the free <a href="https://geographic.hsma.co.uk">geographic modelling eBook</a>.</span></p>
 </div>
@@ -497,8 +504,8 @@ background-size: cover;
 <p>In this playground, you can see how a model predicts missed appointments, explore which factors drive its predictions, and compare targeting reminder calls using the model against simpler approaches - including a rule of your own.</p>
 <div class="playground-frame" id="ml-frame">
   <p class="playground-frame-text">Run the playground right here on this page</p>
-  <button type="button" class="neon-button playground-load" data-src="https://hsma-programme.github.io/ml_playground_mini/" data-title="HSMA Machine Learning Playground"><i class="bi bi-play-circle"></i>Load it here</button>
-  <a class="playground-newtab" href="https://hsma-programme.github.io/ml_playground_mini/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
+  <button type="button" class="neon-button playground-load" data-src="https://ml-playground.hsma.co.uk/" data-title="HSMA Machine Learning Playground"><i class="bi bi-play-circle"></i>Load it here</button>
+  <a class="playground-newtab" href="https://ml-playground.hsma.co.uk/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
 </div>
 <p><span class="playground-learn">Want to learn how to build models like this? Explore our <a href="./hsma_content/modules/current_module_details/4_machine_learning.html">machine learning module</a> or read the free <a href="https://machinelearning.hsma.co.uk">machine learning eBook</a>.</span></p>
 </div>
@@ -518,6 +525,14 @@ document.querySelectorAll(".playground-load").forEach(function (button) {
     frame.textContent = "";
     frame.appendChild(iframe);
     frame.classList.add("is-loaded");
+
+    var fallback = document.createElement("a");
+    fallback.className = "neon-button neon-button--ghost playground-fallback";
+    fallback.href = button.dataset.src;
+    fallback.target = "_blank";
+    fallback.rel = "noopener";
+    fallback.innerHTML = 'Having problems? Try loading it in a new tab <i class="bi bi-box-arrow-up-right"></i>';
+    frame.after(fallback);
   });
 });
 </script>
