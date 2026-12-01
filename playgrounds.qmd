@@ -122,6 +122,13 @@ toc: false
     }
 }
 
+/* Shown below the app once it has been loaded on the page */
+.playground-card .playground-fallback {
+    display: flex;
+    width: fit-content;
+    margin: 0.9rem auto 0 auto;
+}
+
 .playground-learn {
     display: block;
     margin-top: 1.25rem;
@@ -155,8 +162,8 @@ In this playground, you can change how a department is resourced, run the simula
 ```{=html}
 <div class="playground-frame" id="des-frame">
   <p class="playground-frame-text">Run the playground right here on this page</p>
-  <button type="button" class="neon-button playground-load" data-src="https://hsma-programme.github.io/des_playground_mini/" data-title="HSMA Discrete Event Simulation Playground"><i class="bi bi-play-circle"></i>Load it here</button>
-  <a class="playground-newtab" href="https://hsma-programme.github.io/des_playground_mini/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
+  <button type="button" class="neon-button playground-load" data-src="https://des-playground.hsma.co.uk/" data-title="HSMA Discrete Event Simulation Playground"><i class="bi bi-play-circle"></i>Load it here</button>
+  <a class="playground-newtab" href="https://des-playground.hsma.co.uk/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
 </div>
 ```
 
@@ -179,8 +186,8 @@ In this playground, you get to decide where a new diagnostic centre should go, s
 ```{=html}
 <div class="playground-frame" id="geo-frame">
   <p class="playground-frame-text">Run the playground right here on this page</p>
-  <button type="button" class="neon-button playground-load" data-src="https://hsma-programme.github.io/geographic_playground_mini/" data-title="HSMA Geographic Modelling Playground"><i class="bi bi-play-circle"></i>Load it here</button>
-  <a class="playground-newtab" href="https://hsma-programme.github.io/geographic_playground_mini/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
+  <button type="button" class="neon-button playground-load" data-src="https://geo-playground.hsma.co.uk/" data-title="HSMA Geographic Modelling Playground"><i class="bi bi-play-circle"></i>Load it here</button>
+  <a class="playground-newtab" href="https://geo-playground.hsma.co.uk/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
 </div>
 ```
 
@@ -203,8 +210,8 @@ In this playground, you can see how a model predicts missed appointments, explor
 ```{=html}
 <div class="playground-frame" id="ml-frame">
   <p class="playground-frame-text">Run the playground right here on this page</p>
-  <button type="button" class="neon-button playground-load" data-src="https://hsma-programme.github.io/ml_playground_mini/" data-title="HSMA Machine Learning Playground"><i class="bi bi-play-circle"></i>Load it here</button>
-  <a class="playground-newtab" href="https://hsma-programme.github.io/ml_playground_mini/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
+  <button type="button" class="neon-button playground-load" data-src="https://ml-playground.hsma.co.uk/" data-title="HSMA Machine Learning Playground"><i class="bi bi-play-circle"></i>Load it here</button>
+  <a class="playground-newtab" href="https://ml-playground.hsma.co.uk/" target="_blank" rel="noopener">or open it in a new tab <i class="bi bi-box-arrow-up-right"></i></a>
 </div>
 ```
 
@@ -231,6 +238,14 @@ document.querySelectorAll(".playground-load").forEach(function (button) {
     frame.textContent = "";
     frame.appendChild(iframe);
     frame.classList.add("is-loaded");
+
+    var fallback = document.createElement("a");
+    fallback.className = "neon-button neon-button--ghost playground-fallback";
+    fallback.href = button.dataset.src;
+    fallback.target = "_blank";
+    fallback.rel = "noopener";
+    fallback.innerHTML = 'Having problems? Try loading it in a new tab <i class="bi bi-box-arrow-up-right"></i>';
+    frame.after(fallback);
   });
 });
 </script>

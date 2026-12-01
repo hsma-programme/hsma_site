@@ -301,7 +301,7 @@ In this module, students are introduced to powerful simulation techniques that a
 
 Students learn to develop robust models aligning with best practices, as well as cutting-edge techniques for visualising flow in systems.
 
-[<i class="bi bi-play-circle"></i> Try the DES playground](https://hsma-programme.github.io/des_playground_mini/){.playground-link target="_blank" rel="noopener"}
+[<i class="bi bi-play-circle"></i> Try the DES playground](https://des-playground.hsma.co.uk/){.playground-link target="_blank" rel="noopener"}
 :::
 
 
@@ -310,7 +310,7 @@ In this module, students learn key geographic principles and how to create high-
 
 They are also introduced to advanced operational research techniques for solving problems around where to place services in the face of competing priorities like equity of access, costs, and net zero goals.
 
-[<i class="bi bi-play-circle"></i> Try the geographic modelling playground](https://hsma-programme.github.io/geographic_playground_mini/){.playground-link target="_blank" rel="noopener"}
+[<i class="bi bi-play-circle"></i> Try the geographic modelling playground](https://geo-playground.hsma.co.uk/){.playground-link target="_blank" rel="noopener"}
 :::
 
 ::: {.value-box .neon-tile .module-tile .neon-tile--green value="Machine Learning" icon="ph ph-brain" value-font-size="1.6rem" color="#1c1c1c" icon-color="var(--accent-soft)" title="<i>“I want to identify patients to target with interventions”</i>" width="90%" icon-position="right"}
@@ -318,7 +318,7 @@ In this module, students learn the key principles of supervised machine learning
 
 They are also introduced to issues around model bias, ethics, legal issues, and model explainability.
 
-[<i class="bi bi-play-circle"></i> Try the machine learning playground](https://hsma-programme.github.io/ml_playground_mini/){.playground-link target="_blank" rel="noopener"}
+[<i class="bi bi-play-circle"></i> Try the machine learning playground](https://ml-playground.hsma.co.uk/){.playground-link target="_blank" rel="noopener"}
 :::
 
 ::::
